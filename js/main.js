@@ -45,9 +45,20 @@
     });
   });
 
-  // Subtle fade-in on scroll
+  // Subtle fade-in on scroll (safe for tall sections on mobile)
   const reveals = document.querySelectorAll('.reveal');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const showInViewport = () => {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    reveals.forEach((el) => {
+      if (el.classList.contains('is-visible')) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= vh + 80) {
+        el.classList.add('is-visible');
+      }
+    });
+  };
 
   if (prefersReducedMotion || !('IntersectionObserver' in window)) {
     reveals.forEach((el) => el.classList.add('is-visible'));
@@ -61,9 +72,12 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+      { threshold: 0, rootMargin: '0px 0px 80px 0px' }
     );
 
     reveals.forEach((el) => observer.observe(el));
+    window.addEventListener('scroll', showInViewport, { passive: true });
+    window.addEventListener('hashchange', showInViewport);
+    showInViewport();
   }
 })();
