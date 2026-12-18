@@ -935,22 +935,8 @@ h3 {
   font-size: 0.8rem;
 }
 
-/* Subtle Fade-in on Scroll */
+/* Subtle Fade-in on Scroll (never hides content if JS or mobile scroll lags) */
 .reveal {
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.45s ease, transform 0.45s ease;
-}
-
-.reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+  transform: none;
 }
