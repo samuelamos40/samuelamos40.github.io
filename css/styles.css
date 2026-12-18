@@ -734,6 +734,35 @@ h3 {
   font-weight: 500;
 }
 
+@media (max-width: 36rem) {
+  .sql-summary-table thead {
+    display: none;
+  }
+
+  .sql-summary-table table,
+  .sql-summary-table tbody,
+  .sql-summary-table tr,
+  .sql-summary-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .sql-summary-table tr {
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .sql-summary-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .sql-summary-table td {
+    padding: 0.15rem 0;
+    border-bottom: none;
+    overflow-wrap: anywhere;
+  }
+}
+
 /* How I Work (4 Steps) */
 .steps-list {
   list-style: none;
